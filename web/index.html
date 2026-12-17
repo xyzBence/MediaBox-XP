@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MediaBox XP</title><link rel="stylesheet" href="/styles.css"><script defer src="/script.js"></script></head>
+<body>
+<div class="land"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff5a2"/><stop offset="1" stop-color="#f7ad28"/></linearGradient>
+<linearGradient id="blue" x2=".6" y2="1"><stop stop-color="#89eaff"/><stop offset=".55" stop-color="#2480e8"/><stop offset="1" stop-color="#083198"/></linearGradient>
+<linearGradient id="silver" x2="1" y2=".6"><stop stop-color="white"/><stop offset=".35" stop-color="#a1b3d2"/><stop offset=".6" stop-color="#faffde"/><stop offset="1" stop-color="#80bafa"/></linearGradient>
+<symbol id="disc" viewBox="0 0 48 48"><circle cx="21" cy="24" r="19" fill="url(#silver)" stroke="#42568a"/><path fill="#fff" opacity=".8" d="M18 20 9 10 5 17ZM23 28 31 39 36 33Z"/><circle cx="21" cy="24" r="6" fill="white" stroke="#7990a8"/><circle cx="21" cy="24" r="3" fill="#3268ae"/><path d="M27 8 45 4V32C45 40 31 41 33 34Q34 30 41 30V14L31 17V37C31 45 17 46 19 39Q20 35 27 35Z" fill="url(#blue)" stroke="#072892"/></symbol>
+<symbol id="folder" viewBox="0 0 48 48"><path d="M3 9H19L24 14H42V40H3Z" fill="#ffce54" stroke="#aa6718"/><path d="M6 17H41V36H6Z" fill="white" stroke="#adbfd0"/><path d="M3 40 9 20H47L41 40Z" fill="url(#gold)" stroke="#ae7516"/></symbol>
+<symbol id="play" viewBox="0 0 48 48"><rect x="3" y="6" width="42" height="36" rx="4" fill="url(#blue)" stroke="#103286"/><path stroke="white" stroke-width="3" stroke-dasharray="4 3" d="M6 10H43M6 38H43"/><path d="M18 14V34L34 24Z" fill="url(#gold)" stroke="#af6620"/></symbol>
+<symbol id="arrow" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#49af23" stroke="#217720"/><path stroke="white" stroke-width="5" fill="none" d="M10 24H36M24 12L36 24 24 36"/></symbol>
+</defs></svg>
+<div class="desktop"><button data-view="new"><svg><use href="#disc"/></svg>MediaBox XP</button><button data-view="files"><svg><use href="#folder"/></svg>Downloads</button></div>
+<main id="win" class="window" aria-label="MediaBox XP">
+<header><svg><use href="#disc"/></svg>MediaBox XP<div class="controls"><button id="help" title="Help">?</button><button id="min" title="Minimize">_</button><button id="max" title="Maximize">□</button><button id="close" title="Close">×</button></div></header>
+<form id="source"><label for="url">Address</label><input id="url" required autocomplete="off" placeholder="Paste a YouTube video link here" autofocus><button id="fetch"><svg><use href="#arrow"/></svg>Fetch video</button></form>
+<div class="workspace">
+<aside>
+<section><h3>Save as</h3><div class="formats">
+<label><input type="radio" name="format" value="mp4" checked><svg><use href="#play"/></svg>MP4 Video</label>
+<label><input type="radio" name="format" value="mp3"><svg><use href="#disc"/></svg>MP3 Audio</label>
+</div></section>
+<section><h3>Downloads</h3><div class="storage"><button data-view="files" id="count">0 files</button><span id="usage"></span></div></section>
+</aside>
+<article id="new">
+<div class="summary"><div class="cover"><svg><use href="#play"/></svg><img id="thumb" hidden alt=""></div><div><h1 id="title">Download from YouTube</h1><p id="subtitle">Paste a link above and click Fetch video.</p></div></div>
+<div id="video"><h2>Video quality</h2><div class="list"><table><thead><tr><th>Quality</th><th>Resolution</th><th>FPS</th><th>Size</th></tr></thead><tbody id="rows"></tbody></table><p id="empty">Available qualities will appear here.</p></div>
+<small>~ Estimated size including audio. Final size may vary.</small></div>
+<div id="audio" hidden><h2>Audio quality</h2><div class="sound"><svg><use href="#disc"/></svg><div><strong>MP3 · 320 kbps</strong><p>Best available audio source</p><span id="mp3size"></span></div></div></div>
+<div class="actions"><span id="selection"></span><button id="download" disabled>Download MP4</button></div>
+</article>
+</div>
+<footer><span id="message" role="status">Ready</span><div class="meter"><div id="bar"></div></div><span id="percent">0%</span></footer>
+</main>
+<div class="window" id="files" role="region" aria-label="Downloads" hidden>
+<header><svg><use href="#folder"/></svg>Downloads<div class="controls"><button title="Minimize">_</button><button title="Maximize">□</button><button title="Close">×</button></div></header>
+<article>
+<div class="folderTitle"><svg><use href="#folder"/></svg><div><h1>Downloads</h1><p>Download a copy or edit a file.</p></div></div>
+<div id="library"></div>
+<div class="actions"><span id="total"></span><button id="clear" disabled>Clear downloads…</button></div>
+</article>
+</div>
+<div class="window" id="editor" role="region" aria-label="Media Editor" hidden>
+<header><svg><use href="#play"/></svg>Media Editor<div class="controls"><button title="Minimize">_</button><button title="Maximize">□</button><button title="Close">×</button></div></header>
+<article>
+<strong id="sourceName"></strong>
+<div class="stage"><svg><use href="#disc"/></svg><video id="player" controls playsinline preload="metadata"></video></div>
+<fieldset id="tools" disabled>
+<div class="modes">
+<label><input name="operation" value="keep" type="radio" checked> Keep selection</label>
+<label><input name="operation" value="remove" type="radio"> Remove selection</label>
+<button id="resetEdit">Reset</button>
+</div>
+<div class="track"><div id="segment"></div></div>
+<div class="markers">
+<label for="inPoint">Start</label><input id="inRange" aria-label="Start slider" type="range"><input id="inPoint" aria-label="Start in seconds" type="number"> s <button id="markIn">Set start here</button>
+</div>
+<div class="markers">
+<label for="outPoint">End</label><input id="outRange" aria-label="End slider" type="range"><input id="outPoint" aria-label="End in seconds" type="number"> s <button id="markOut">Set end here</button>
+</div>
+<div class="editRow"><button id="preview">▶ Preview</button><span id="resultTime"></span></div>
+<div class="editRow filename"><label for="output">Save as</label><input id="output" maxlength="225" autocomplete="off"><span id="suffix"></span><button id="saveEdit">Save</button></div>
+</fieldset>
+<div id="editStatus" role="status">Loading media…</div>
+</article></div>
+<div id="menu" hidden><button data-view="new"><svg><use href="#disc"/></svg>MediaBox XP</button><button data-view="files"><svg><use href="#folder"/></svg>Downloads</button></div>
+<div class="task"><button id="start"><svg><use href="#disc"/></svg>start</button><button id="task"><svg><use href="#disc"/></svg>MediaBox XP</button><button id="folderTask" hidden><svg><use href="#folder"/></svg>Downloads</button><button id="editTask" hidden><svg><use href="#play"/></svg>Media Editor</button><time></time></div>
+<dialog><header id="caption">MediaBox XP</header><div id="prompt"></div><div class="buttons"><button id="yes">OK</button><button id="no">Cancel</button></div></dialog>
+</body></html>
