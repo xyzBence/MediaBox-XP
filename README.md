@@ -22,9 +22,8 @@ python3 -m venv .venv
 ### Windows PowerShell
 
 ```powershell
-py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -U "yt-dlp[default]" deno imageio-ffmpeg
-.\.venv\Scripts\python.exe main.py
+python -m pip install --upgrade pip
+python -m pip install -U "yt-dlp[default]" deno imageio-ffmpeg
 ```
 
 After setup, run just the last command to start MediaBox XP. Your browser should open automatically. If it doesn't, open the `http://127.0.0.1` address printed in the terminal, including the port number.
